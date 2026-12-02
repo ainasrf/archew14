@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ARCHÉ — Interactive Architectural Laboratory</title>
+    <meta name="description" content="Open historical European buildings, separate their parts, and recombine them in colour.">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="bar">
+        <a class="wordmark" href="#home">ARCHÉ</a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <a class="nav-link" data-nav="archive" href="#archive">Archive</a>
+          <a class="nav-link" data-nav="workshop" href="#workshop">Workshop</a>
+          <a class="nav-link" data-nav="creation" href="#creation">My Creation</a>
+        </nav>
+        <button id="menu-button" type="button" aria-expanded="false">Menu</button>
+      </div>
+      <nav id="menu" class="mobile-nav" hidden>
+        <a href="#archive">Archive</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#creation">My Creation</a>
+      </nav>
+    </header>
+
+    <main>
+      <section data-page="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="kicker">Explore. Deconstruct. Reimagine.</p>
+            <h1>Architecture Beyond Observation.</h1>
+            <p class="lede">Explore historical structures, uncover hidden spaces, and create architecture beyond its original form.</p>
+            <div class="actions">
+              <a class="button solid" href="#archive">Explore Architecture</a>
+              <a class="button line" href="#workshop">Enter Workshop</a>
+            </div>
+            <p class="hint static">Drag to rotate. The model assembles once, then waits.</p>
+          </div>
+          <div class="hero-model">
+            <div id="hero-slot" class="stage-slot"></div>
+            <p class="caption">Pantheon — ivory study model</p>
+          </div>
+        </div>
+        <section class="band">
+          <div class="section-head">
+            <p class="kicker">01 — A method</p>
+            <h2>Open it, then make something else.</h2>
+          </div>
+          <ol class="steps">
+            <li><span>01</span><h3>Explore</h3><p>Turn a building instead of reading a photograph of it.</p></li>
+            <li><span>02</span><h3>Deconstruct</h3><p>Split the shell, separate the parts, and hide a layer.</p></li>
+            <li><span>03</span><h3>Reimagine</h3><p>Mix orders, arches, and roofs, then colour each piece yourself.</p></li>
+          </ol>
+        </section>
+      </section>
+
+      <section data-page="archive" hidden>
+        <div class="page">
+          <div class="section-head">
+            <div>
+              <p class="kicker">02 — Archive</p>
+              <h1>Six buildings, handled rather than described.</h1>
+            </div>
+            <p>Each plate opens a model you can split, explode, and isolate. Florence sits in Gothic and Renaissance. Neuschwanstein is Historicism, not medieval Romanesque.</p>
+          </div>
+          <div class="toolbar">
+            <div id="filters" class="filters"></div>
+            <div class="views">
+              <button type="button" data-view="grid">Grid</button>
+              <button type="button" data-view="timeline">Timeline</button>
+            </div>
+          </div>
+          <div id="archive-grid" class="cards two"></div>
+          <div id="archive-timeline" class="time-frame" hidden>
+            <div class="centuries"><span>0 CE</span><span>400</span><span>800</span><span>1200</span><span>1600</span><span>2000</span></div>
+            <div class="time-rows"></div>
+            <p class="legend"><span><i class="swatch bar"></i>Construction</span><span><i class="swatch start"></i>Start</span><span><i class="swatch end"></i>Completion</span><span><i class="swatch origin"></i>Earlier origin</span><span><i class="swatch modification"></i>Later change</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section data-page="explore" class="explore" hidden>
+        <div class="explore-bar">
+          <a href="#archive">Archive</a>
+          <h1 id="explore-name">Pantheon</h1>
+          <p id="explore-meta"></p>
+          <p id="explore-index">01 / 06</p>
+          <a id="explore-prev" href="#explore/pisa-cathedral">Prev</a>
+          <a id="explore-next" href="#explore/notre-dame">Next</a>
+        </div>
+        <div class="explore-body">
+          <aside class="toolrail" aria-label="Model tools">
+            <button type="button" data-tool="explore" data-active="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle></svg><span>Explore</span></button>
+            <button type="button" data-tool="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6v14H5zM13 5h6v14h-6"></path></svg><span>Section</span></button>
+            <button type="button" data-tool="exploded"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg><span>Exploded</span></button>
+            <button type="button" data-tool="layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4"></path></svg><span>Layers</span></button>
+            <button type="button" data-tool="isolate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8"></rect><rect x="4" y="4" width="16" height="16"></rect></svg><span>Isolate</span></button>
+            <button type="button" data-tool="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg><span>Compare</span></button>
+            <button type="button" data-tool="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2-4.9M5 5v4h4"></path></svg><span>Reset</span></button>
+          </aside>
+          <div class="explore-stage">
+            <div id="explore-slot" class="stage-slot"></div>
+            <p class="hint">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
+            <div id="slider-dock" class="slider-dock" hidden>
+              <div id="section-controls">
+                <label>Section <span id="section-label">0</span></label>
+                <input id="section-range" type="range" min="0" max="100" value="0">
+                <button id="open-building" type="button">Open building</button>
+              </div>
+              <div id="explode-controls" hidden>
+                <label>Exploded <span id="explode-label">0</span></label>
+                <input id="explode-range" type="range" min="0" max="100" value="0">
+              </div>
+            </div>
+            <p id="explore-status" class="status"></p>
+          </div>
+          <aside id="explore-panel" data-open="false" hidden></aside>
+        </div>
+      </section>
+
+      <section data-page="workshop" class="workshop" hidden>
+        <div class="workshop-bar">
+          <p class="kicker">04 — Workshop</p>
+          <h1 id="workshop-title">Choose a workshop</h1>
+          <div class="views mode-switch" id="mode-switch">
+            <button type="button" data-enter="customize">01 Customize</button>
+            <button type="button" data-enter="freeform">02 Freeform</button>
+          </div>
+          <div class="tools slim" id="workshop-tools" hidden>
+            <button id="undo" type="button">Undo</button>
+            <button id="redo" type="button">Redo</button>
+            <button id="finish" class="button solid" type="button">Finish creation</button>
+          </div>
+        </div>
+        <div id="workshop-chooser" class="workshop-chooser">
+          <button type="button" data-enter="customize">
+            <span class="kicker">Workshop 01</span>
+            <strong>Customize</strong>
+            <span>Start from the study building. Replace a part, then colour that part.</span>
+          </button>
+          <button type="button" data-enter="freeform">
+            <span class="kicker">Workshop 02</span>
+            <strong>Freeform</strong>
+            <span>Start from an empty stage. Drag in pieces from the six buildings and arrange them yourself.</span>
+          </button>
+        </div>
+        <div class="workshop-body" id="workshop-workspace" hidden>
+          <aside id="library"></aside>
+          <div class="viewer-wrap">
+            <p class="hint" id="workshop-hint">Drag to rotate · Scroll to zoom · Click a piece</p>
+            <div id="workshop-slot" class="stage-slot"></div>
+            <p id="workshop-status" class="status"></p>
+          </div>
+          <aside id="customize"></aside>
+        </div>
+      </section>
+
+      <section data-page="creation" hidden>
+        <div class="page split">
+          <div>
+            <p id="creation-kicker" class="kicker">Your building</p>
+            <label class="name-field">Name <input id="creation-name" maxlength="60" value="Untitled study"></label>
+            <h1 id="creation-title">Untitled study</h1>
+            <div class="creation-frame"><div id="creation-slot" class="stage-slot"></div></div>
+            <div class="actions">
+              <a id="edit-creation" class="button line" href="#workshop">Edit creation</a>
+              <button id="save-image" class="button line" type="button">Save image</button>
+              <button id="start-new" class="button solid" type="button">Start new creation</button>
+            </div>
+          </div>
+          <aside>
+            <p class="kicker right-note">Kept in this browser</p>
+            <div id="creation-copy"></div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="stage" class="stage"></div>
+    <dialog id="confirm">
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button id="confirm-no" type="button">Keep it</button>
+        <button id="confirm-yes" class="button solid" type="button">Replace it</button>
+      </div>
+    </dialog>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
